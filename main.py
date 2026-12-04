@@ -1,18 +1,35 @@
-print("=== Система управления пользователями ===")
+print("Система управления пользователями")
+print("Проверка данных пользователя")
 
-# Получаем данные пользователя
-full_name = input("Введите ФИО: ")
-login = input("Введите логин: ")
-role = input("Введите роль: ")
-birth_year = int(input("Введите год рождения: "))
-current_year = int(input("Введите текущий год: "))
+full_name = input("Введите ФИО: ").strip()
+login = input("Введите логин: ").strip()
+role = input("Введите роль (Администратор/Пользователь): ").strip()
+birth_year_text = input("Введите год рождения: ").strip()
+current_year_text = input("Введите текущий год: ").strip()
 
-# Выполняем линейное вычисление
-user_age = current_year - birth_year
+# Сначала проверяем обязательные текстовые поля
+if not full_name or not login or not role:
+    print("Ошибка: ФИО, логин и роль обязательны для заполнения.")
 
-# Выводим карточку пользователя
-print("\n--- Карточка пользователя ---")
-print(f"ФИО: {full_name}")
-print(f"Логин: {login}")
-print(f"Роль: {role}")
-print(f"Возраст: {user_age}")
+# До преобразования в int проверяем, что годы состоят из цифр
+elif not birth_year_text.isdigit() or not current_year_text.isdigit():
+    print("Ошибка: год рождения и текущий год должны быть целыми числами.")
+
+else:
+    birth_year = int(birth_year_text)
+    current_year = int(current_year_text)
+
+    # Разрешены только две роли, которые понадобятся в следующих работах
+    if role != "Администратор" and role != "Пользователь":
+        print("Ошибка: допустимы роли 'Администратор' или 'Пользователь'.")
+
+    elif birth_year < 1900 or birth_year > current_year:
+        print("Ошибка: проверьте корректность года рождения.")
+
+    else:
+        user_age = current_year - birth_year
+        print("\nКарточка пользователя")
+        print(f"ФИО: {full_name}")
+        print(f"Логин: {login}")
+        print(f"Роль: {role}")
+        print(f"Возраст: {user_age}")
