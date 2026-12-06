@@ -1,5 +1,4 @@
-<<<<<<< HEAD
-APP_TITLE = "Система управления пользователями"
+APP_TITLE = "Система управления пользователями — поиск"
 users = []
 
 while True:
@@ -68,7 +67,6 @@ while True:
             print("\nНайденные пользователи:")
             for user in filtered_users:
                 print(f"{user[0]} — {user[1]} — {user[2]}")
-=======
 print("Система управления пользователями")
 
 successful_checks = 0
@@ -139,7 +137,6 @@ while True:
     elif menu_choice == "0":
         print("Работа программы завершена.")
         break
->>>>>>> 6ec29c25fa591cb82e7309eed2505bd6a7bb2435
 
     elif menu_choice == "5":
         if not users:
@@ -155,8 +152,5 @@ while True:
         print("Работа программы завершена.")
         break
     else:
-<<<<<<< HEAD
         print("Ошибка: выберите пункт от 0 до 5.")
-=======
         print("Ошибка: выберите пункт 0, 1, 2 или 3.")
->>>>>>> 6ec29c25fa591cb82e7309eed2505bd6a7bb2435
