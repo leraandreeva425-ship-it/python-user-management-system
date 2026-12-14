@@ -1,7 +1,9 @@
 import hashlib
 import os
 import psycopg
+import hmac
 from database.database import get_connection
+
 
 def hash_password(password):
     # 1. Генерируем случайную "соль" (16 случайных байт) и переводим в hex
@@ -79,3 +81,36 @@ def set_block_state(user_id, is_blocked, failed_attempts):
                 return True, "Статус обновлён"
     except Exception as e:
         return False, f"Ошибка: {e}"
+
+def verify_password(password, stored_hash):
+    try:
+        salt_hex, digest_hex = stored_hash.split("$", 1)
+        digest = hashlib.pbkdf2_hmac(
+            "sha256",
+            password.encode("utf-8"),
+            bytes.fromhex(salt_hex),
+            100_000,
+        )
+        return hmac.compare_digest(digest.hex(), digest_hex)
+    except (ValueError, TypeError):
+        return False
+
+def register_failed_attempt(user_id):
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                UPDATE users
+                SET failed_attempts = LEAST(failed_attempts + 1, 3),
+                    is_blocked = (failed_attempts + 1 >= 3)
+                WHERE id = %s
+                RETURNING failed_attempts, is_blocked;
+                """,
+                (user_id,)
+            )
+            return cur.fetchone()
+
+def reset_failed_attempts(user_id):
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("UPDATE users SET failed_attempts = 0 WHERE id = %s", (user_id,))
