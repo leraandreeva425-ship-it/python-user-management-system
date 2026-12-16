@@ -1,7 +1,9 @@
 import tkinter as tk
 from tkinter import messagebox
-from ui.captcha_widget import CaptchaWidget
+
 from services.auth_service import authenticate_user
+from ui.captcha_widget import CaptchaWidget
+
 
 class LoginWindow(tk.Tk):
     def __init__(self):
