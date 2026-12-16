@@ -1,5 +1,6 @@
 import tkinter as tk
 
+
 class UserWindow(tk.Tk):
     def __init__(self):
         super().__init__()

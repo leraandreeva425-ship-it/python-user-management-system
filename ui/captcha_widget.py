@@ -1,6 +1,8 @@
 import random
-from PIL import Image, ImageTk
 import tkinter as tk
+
+from PIL import Image, ImageTk
+
 
 class CaptchaWidget(tk.Frame):
     def __init__(self, master, image_path, size=300, **kwargs):
